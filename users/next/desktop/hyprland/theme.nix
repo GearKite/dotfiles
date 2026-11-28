@@ -3,6 +3,22 @@
   pkgs,
   ...
 }:
+let
+  catppuccinGtk = pkgs.catppuccin-gtk.override {
+    accents = [ "mauve" ];
+    variant = "mocha";
+    size = "standard";
+  };
+
+  catppuccinThemeName = "catppuccin-mocha-mauve-standard";
+
+  catppuccinKvantum = pkgs.catppuccin-kvantum.override {
+    variant = "mocha";
+    accent = "mauve";
+  };
+
+  kvantumTheme = "catppuccin-mocha-mauve";
+in
 {
   imports = [
     ../../constants.nix
@@ -21,11 +37,17 @@
     enable = true;
 
     theme = {
-      package = pkgs.catppuccin-gtk.override {
-        accents = [ "mauve" ];
-        variant = "mocha";
-      };
-      name = "catppuccin-mocha-mauve-standard";
+      package = catppuccinGtk;
+      name = catppuccinThemeName;
+    };
+
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = true;
+    };
+
+    gtk4.theme = {
+      package = catppuccinGtk;
+      name = catppuccinThemeName;
     };
 
     iconTheme = {
@@ -37,6 +59,26 @@
       name = "Sans";
       size = 11;
     };
+  };
+
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+    style = {
+      name = "kvantum";
+      package = pkgs.qt6Packages.qtstyleplugin-kvantum;
+    };
+  };
+
+  xdg.configFile = {
+    "Kvantum/kvantum.kvconfig".text = ''
+      [General]
+      theme=${kvantumTheme}
+    '';
+
+    "Kvantum/${kvantumTheme}".source = "${catppuccinKvantum}/share/Kvantum/${kvantumTheme}";
   };
 
   wayland.windowManager.hyprland.settings.env = [
@@ -68,5 +110,8 @@
 
   home.packages = with pkgs; [
     catppuccin
+    catppuccinKvantum
+    qt6Packages.qt6ct
+    qt6Packages.qtstyleplugin-kvantum
   ];
 }
