@@ -43,6 +43,7 @@ in
       # utils & misc
       qalculate-gtk
       onlyoffice-desktopeditors
+      libreoffice
       (josm.override {
         # Give JOSM a bit more RAM (hopefully it's enough :sob:)
         extraJavaOpts = "-Xmx32G";
