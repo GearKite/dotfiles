@@ -14,6 +14,7 @@
         vimPlugins.nvim-treesitter.passthru.allGrammars
         ++ (with tree-sitter-grammars; [
           tree-sitter-nu
+          tree-sitter-jinja2
         ]);
 
       settings = {

@@ -52,7 +52,13 @@
         package = pkgs.systemd-lsp;
       };
       taplo.enable = true;
-      yamlls.enable = true;
+      yamlls = {
+        enable = true;
+        config.filetypes = [
+          "yaml"
+          "yaml.jinja"
+        ];
+      };
     };
   };
 }
