@@ -56,6 +56,7 @@
       incsearch = true;
       list = true;
       listchars = "tab:>-,trail:●,nbsp:+";
+      mousemodel = "popup_setpos";
       number = true;
       relativenumber = true;
       scrolloff = 15;
@@ -64,6 +65,10 @@
       smartcase = true;
       softtabstop = 4;
       spell = true;
+      spelllang = [
+        "en"
+        "lv"
+      ];
       splitbelow = true;
       splitright = true;
       tabstop = 4;
