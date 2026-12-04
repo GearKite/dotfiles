@@ -44,6 +44,9 @@ in
       qalculate-gtk
       onlyoffice-desktopeditors
       libreoffice
+      hunspell # spell checking for libreoffice
+      hunspellDicts.en-gb-large
+
       (josm.override {
         # Give JOSM a bit more RAM (hopefully it's enough :sob:)
         extraJavaOpts = "-Xmx32G";
