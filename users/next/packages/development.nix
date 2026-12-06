@@ -5,7 +5,7 @@
 {
   home-manager.users.next.home.packages = with pkgs; [
     git
-    sqlitebrowser
+    letos
 
     # nix coding tools
     nil
