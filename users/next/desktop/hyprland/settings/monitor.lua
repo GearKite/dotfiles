@@ -4,6 +4,8 @@ hl.monitor({
 	position = "0x0",
 	scale = 1,
 	vrr = 1,
+	bitdepth = 8,
+	supports_hdr = -1,
 })
 
 hl.monitor({
