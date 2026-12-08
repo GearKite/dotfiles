@@ -25,6 +25,10 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nagios-syntax = {
+      url = "github:vim-scripts/nagios-syntax";
+      flake = false;
+    };
   };
 
   nixConfig = {
@@ -89,6 +93,7 @@
         nixvim = nixvim'.makeNixvimWithModule {
           inherit pkgs;
           module = ./modules/nixvim;
+          extraSpecialArgs = { inherit inputs; };
         };
       in
       {

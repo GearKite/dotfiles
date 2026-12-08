@@ -8,6 +8,7 @@
     ./formatting
     ./guess-indent
     ./lsp
+    ./nagios
     ./statusline
     ./tabline
     ./telescope
