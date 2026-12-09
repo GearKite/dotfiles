@@ -5,9 +5,9 @@
       ./settings.nix
     ];
 
-    services.hypridle = {
+    programs.swaylock = {
       enable = true;
-      package = pkgs.hypridle;
+      package = pkgs.swaylock-effects;
     };
   };
 }

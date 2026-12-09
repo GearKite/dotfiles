@@ -5,9 +5,9 @@
       ./settings.nix
     ];
 
-    services.hyprpaper = {
+    services.wlsunset = {
       enable = true;
-      package = pkgs.hyprpaper;
+      package = pkgs.wlsunset;
     };
   };
 }

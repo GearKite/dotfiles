@@ -4,14 +4,13 @@
     ./ashell
     ./dunst
     ./fuzzel
-    ./hypridle
-    ./hyprland
-    ./hyprlock
-    ./hyprpaper
-    ./hyprpolkitagent
-    ./hyprsunset
     ./kanshi
+    ./polkitagent
+    ./sway
+    ./swayidle
+    ./swaylock
     ./wlogout
+    ./wlsunset
 
     ./default-apps.nix
   ];

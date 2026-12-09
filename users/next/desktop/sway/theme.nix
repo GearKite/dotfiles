@@ -33,6 +33,11 @@ in
     size = 16;
   };
 
+  home.sessionVariables = {
+    XCURSOR_THEME = config.home.pointerCursor.name;
+    XCURSOR_SIZE = toString config.home.pointerCursor.size;
+  };
+
   gtk = {
     enable = true;
 
@@ -80,33 +85,6 @@ in
 
     "Kvantum/${kvantumTheme}".source = "${catppuccinKvantum}/share/Kvantum/${kvantumTheme}";
   };
-
-  wayland.windowManager.hyprland.settings.env = [
-    {
-      _args = [
-        "HYPRCURSOR_THEME"
-        config.home.pointerCursor.name
-      ];
-    }
-    {
-      _args = [
-        "HYPRCURSOR_SIZE"
-        config.home.pointerCursor.size
-      ];
-    }
-    {
-      _args = [
-        "XCURSOR_THEME"
-        config.home.pointerCursor.name
-      ];
-    }
-    {
-      _args = [
-        "XCURSOR_SIZE"
-        config.home.pointerCursor.size
-      ];
-    }
-  ];
 
   home.packages = with pkgs; [
     catppuccin

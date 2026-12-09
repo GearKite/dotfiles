@@ -34,13 +34,19 @@
         workspaces = {
           visibility_mode = "All";
         };
+        appearance.bar.padding = [
+          "xxs"
+          "xxs"
+          "none"
+          "xxs"
+        ];
         CustomModule = [
           {
             name = "NextEvent";
             icon = "󰸗";
             listen_cmd = lib.getExe outputs.packages.${system}.next-event;
             type = "Button";
-            command = "thunderbird -calendar & hyprctl dispatch 'hl.dsp.focus({ window = \"class:^(thunderbird)$\" })'";
+            command = "thunderbird -calendar & swaymsg '[app_id=\"thunderbird\"] focus' || swaymsg '[class=\"thunderbird\"] focus'";
           }
         ];
       };

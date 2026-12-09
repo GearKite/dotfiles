@@ -1,9 +1,14 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.wlogout.layout = [
     {
       "label" = "lock";
-      "action" = "hyprlock";
+      "action" = "${lib.getExe pkgs.swaylock-effects} -f";
       "text" = "Lock";
       "keybind" = "l";
     }

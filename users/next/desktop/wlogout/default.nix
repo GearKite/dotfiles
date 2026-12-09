@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   home-manager.users.next = {
     imports = [
@@ -31,7 +36,7 @@
       {
         commands = [
           {
-            command = "${pkgs.systemd}/bin/halt";
+            command = lib.getExe' pkgs.systemd "halt";
             options = [ "NOPASSWD" ];
           }
           {
