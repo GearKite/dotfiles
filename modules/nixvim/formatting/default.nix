@@ -39,6 +39,7 @@
         lua = {
           __unkeyed-1 = "stylua";
         };
+        toml = [ "toml-sort" ];
       };
       format_on_save = ''
         function(bufnr)
@@ -73,6 +74,9 @@
         };
         superhtml = {
           command = lib.getExe pkgs.superhtml;
+        };
+        toml-sort = {
+          command = lib.getExe pkgs.toml-sort;
         };
       };
     };
