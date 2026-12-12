@@ -18,7 +18,7 @@ stdenv.mkDerivation {
     owner = "NanKillBro";
     repo = "scrcpy-camera";
     rev = "main";
-    sha256 = "sha256-L5w9kGkvAJWAxA2WHHr8F0ez6q5/KzWJZHLUxxZ2t9M=";
+    sha256 = "sha256-rJ3DUQxKuQb72uIHArczyu3DauEY2wtChfzX95uW+Yo=";
   };
 
   nativeBuildInputs = [
