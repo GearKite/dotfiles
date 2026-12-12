@@ -1,12 +1,12 @@
 {
-  pkgs,
   lib,
+  unstable,
   ...
 }:
 {
   services.ollama = {
     enable = true;
-    package = lib.mkDefault pkgs.ollama-cuda;
+    package = lib.mkDefault unstable.ollama-cuda;
     environmentVariables = {
       OLLAMA_CONTEXT_LENGTH = "128000";
     };
