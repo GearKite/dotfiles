@@ -8,7 +8,7 @@
     enable = true;
     package = lib.mkDefault unstable.ollama-cuda;
     environmentVariables = {
-      OLLAMA_CONTEXT_LENGTH = "128000";
+      OLLAMA_CONTEXT_LENGTH = "256000";
     };
   };
 
