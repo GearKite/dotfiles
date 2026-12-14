@@ -35,6 +35,7 @@
     ./editor
     ./shell
     ./syncthing
+    ./tunnel
 
     ./packages/development.nix
     ./packages/image.nix
