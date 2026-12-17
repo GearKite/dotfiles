@@ -1,5 +1,10 @@
 username:
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  hostname,
+  ...
+}:
 let
   homeConfig = config.home-manager.users.${username};
 in
@@ -26,8 +31,8 @@ in
 
       shellAliases = {
         ll = "ls -l";
-        switch = "sudo nixos-rebuild --flake /etc/nixos#magma switch";
-        update = "sudo nixos-rebuild --flake /etc/nixos#magma boot";
+        switch = "sudo nixos-rebuild --flake /etc/nixos#${hostname} switch";
+        update = "sudo nixos-rebuild --flake /etc/nixos#${hostname} boot";
         jrnl = " jrnl";
       };
       history = {
