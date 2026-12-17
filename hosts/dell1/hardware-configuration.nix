@@ -31,8 +31,6 @@
 
   boot.initrd.luks.devices."luks-3a8cfa2c-220c-4263-b7f5-6fbeb155d648".device =
     "/dev/disk/by-uuid/3a8cfa2c-220c-4263-b7f5-6fbeb155d648";
-  boot.initrd.luks.devices."luks-5361e1eb-9ecd-4c5f-9173-0905c5911a40".device =
-    "/dev/disk/by-uuid/5361e1eb-9ecd-4c5f-9173-0905c5911a40";
 
   fileSystems."/home" = {
     device = "/dev/mapper/luks-3a8cfa2c-220c-4263-b7f5-6fbeb155d648";
