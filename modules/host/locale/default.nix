@@ -1,11 +1,11 @@
 { lib, ... }:
 {
-  i18n.defaultLocale = "lv_LV.UTF-8";
-  i18n.extraLocales = [
+  i18n.defaultLocale = lib.mkDefault "lv_LV.UTF-8";
+  i18n.extraLocales = lib.mkDefault [
     "en_GB.UTF-8/UTF-8"
   ];
 
-  i18n.extraLocaleSettings = {
+  i18n.extraLocaleSettings = lib.mkDefault {
     LC_ADDRESS = "lv_LV.UTF-8";
     LC_IDENTIFICATION = "lv_LV.UTF-8";
     LC_MEASUREMENT = "lv_LV.UTF-8";

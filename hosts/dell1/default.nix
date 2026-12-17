@@ -15,5 +15,8 @@ _: {
     variant = "";
   };
 
+  i18n.defaultLocale = "en_GB.UTF-8";
+  i18n.extraLocaleSettings = { };
+
   system.stateVersion = "26.11"; # Did you read the comment?
 }
