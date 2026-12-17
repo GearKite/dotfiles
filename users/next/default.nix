@@ -1,7 +1,10 @@
-{
-  config,
-  ...
-}:
+{ config, ... }:
+let
+  # Import a shared module from modules/user/, scoped to this user.
+  # Other users can pick parts of modules/user/ the same way, e.g.
+  # (import ../../modules/user/shell) "tunnel"
+  userModule = name: (import ../../modules/user/${name}) "next";
+in
 {
   config = {
     users.users.next = {
@@ -24,23 +27,18 @@
       home.stateVersion = "24.05";
       programs.home-manager.enable = true;
 
-      imports = [ ./calendar ];
+      imports = [ (userModule "calendar") ];
     };
   };
 
   imports = [
-    ./alacritty
-    ./browser
-    ./desktop
-    ./editor
-    ./shell
-    ./syncthing
+    (userModule "alacritty")
+    (userModule "browser")
+    (userModule "desktop")
+    ../../modules/user/editor
+    (userModule "shell")
+    (userModule "syncthing")
 
-    ./packages/development.nix
-    ./packages/image.nix
-    ./packages/office.nix
-    ./packages/pentest.nix
-    ./packages/utils.nix
-    ./packages/video.nix
+    (userModule "packages")
   ];
 }
