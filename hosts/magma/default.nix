@@ -2,6 +2,7 @@
 {
   imports = [
     ../../users/next
+    ../../users/tunnel
 
     ./hardware-configuration.nix
 
